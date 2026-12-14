@@ -7,37 +7,7 @@
 
 #include "parser.h"
 
-Parser::Parser() {
-    current = 0;
-    currentArrSize = 0;
-    maxSize = PARSER_DEFAULT_SIZE;
-    tokens = new Token[PARSER_DEFAULT_SIZE];
-}
-
-
-Parser::Parser(const Parser& p) {
-    current = p.current;
-    currentArrSize = p.currentArrSize;
-    maxSize = p.maxSize;
-    tokens = new Token[maxSize];
-    for (int i = 0; i < currentArrSize; i++) {
-        tokens[i] = p.tokens[i];
-    }
-}
-
-Parser& Parser::operator=(const Parser& p) {
-    Parser tmp(p);
-    swap(current, tmp.current);
-    swap(currentArrSize,tmp.currentArrSize);
-    swap(maxSize, tmp.maxSize);
-    swap(tokens,tmp.tokens);
-    
-    return *this;
-}
-
-Parser::~Parser() {
-    delete []tokens;
-}
+Parser::Parser(vector<Token> tokens) : tokens(std::move(tokens)) {}
 
 /// TODO: Fix parse method
 vector<unique_ptr<Statement>> Parser::parse() {
@@ -172,15 +142,15 @@ bool Parser::check(TokenType tt) {
 }
 
 bool Parser::isAtEnd() {
-    if (currentArrSize < 1) {
+    if (tokens.empty()) {
         throw runtime_error("No source provided.");
         return true;
     }
-    return (peek().getType() == TokenType::Eof) && (current < currentArrSize);
+    return current < tokens.size() && peek().getType() == TokenType::Eof;
 }
 
 Token Parser::peek() {
-    if (current < currentArrSize) {
+    if (current < tokens.size()) {
         return tokens[current];
     }
     Token defaultToken;
@@ -206,7 +176,7 @@ Token Parser::previous() {
 }
 
 Token Parser::next() {
-    if (current < currentArrSize) {
+    if (current < tokens.size()) {
         return peek();
     }
     Token defTok;
@@ -220,33 +190,26 @@ Token Parser::consume(TokenType tt, string message) {
     throw errorAt(peek(), message);
 }
 
-void Parser::addTokens(Token* t, int tokenCount) {
-    for (int i = 0; i < tokenCount; i++) {
-        addToken(t[i]);
+void Parser::addTokens(const vector<Token>& newTokens) {
+    tokens.insert(tokens.end(), newTokens.begin(), newTokens.end());
+}
+
+void Parser::addTokens(vector<Token>&& newTokens) {
+    if (tokens.empty()) {
+        tokens = std::move(newTokens);
+        current = 0;
+        return;
     }
+
+    tokens.insert(
+        tokens.end(),
+        make_move_iterator(newTokens.begin()),
+        make_move_iterator(newTokens.end())
+    );
 }
 
 void Parser::addToken(Token t) {
-    if (isAtMaxTokenCount()) {
-        increaseArrSize();
-    }
-    
-    tokens[currentArrSize] = t;
-    currentArrSize++;
-}
-
-void Parser::increaseArrSize() {
-    maxSize = maxSize * 2;
-    Token* tmp = new Token[maxSize];
-    for (int i = 0; i < currentArrSize; i++) {
-        tmp[i] = tokens[i];
-    }
-    delete []tokens;
-    tokens = tmp;
-}
-
-bool Parser::isAtMaxTokenCount() {
-    return currentArrSize >= maxSize;
+    tokens.push_back(std::move(t));
 }
 
 Token Parser::getCurrent() {
@@ -255,8 +218,8 @@ Token Parser::getCurrent() {
 
 ostream& operator<<(ostream& out, const Parser& p) {
     out << "Tokens Collected: " << endl;
-    for (int i = 0; i < p.currentArrSize; i++) {
-        out << p.tokens[i] << endl;
+    for (const Token& token : p.tokens) {
+        out << token << endl;
     }
     return out;
 }

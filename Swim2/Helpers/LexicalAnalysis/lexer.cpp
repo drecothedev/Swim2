@@ -7,65 +7,17 @@
 
 #include "lexer.h"
 
-Lexer::Lexer() {
-    source = "";
-    tokens = new Token[maxSize];
-    tokenCount = 0;
-    hasError = false;
-}
-Lexer::Lexer(const string s) {
-    source = s;
-    tokens = new Token[maxSize];
-    tokenCount = 0;
-    hasError = false;
-}
-Lexer::Lexer(const Lexer& l) {
-    source = l.source;
-    start = l.start;
-    tokenCount = l.tokenCount;
-    current = l.current;
-    line = l.line;
-    maxSize = l.maxSize;
-    tokens = new Token[maxSize];
-    for (int i = 0; i < tokenCount; i++) {
-        tokens[i] = l.tokens[i];
-    }
-    hasError = l.hasError;
-}
+Lexer::Lexer(string source) : source(std::move(source)), hasError(false) {}
 
-Lexer& Lexer::operator=(const Lexer& lex) {
-    Lexer tmp = lex;
-    swap(source, tmp.source);
-    swap(tokens, tmp.tokens);
-    swap(start, tmp.start);
-    swap(current, tmp.current);
-    swap(line, tmp.line);
-    swap(tokenCount, tmp.tokenCount);
-    swap(maxSize, tmp.maxSize);
-    swap(hasError, tmp.hasError); 
-    return *this; 
-}
-
-Lexer::~Lexer() {
-    delete []tokens;
-}
-
-Token* Lexer::scanCharacters() {
+const vector<Token>& Lexer::scanCharacters() {
     
     while (!isAtEnd() && hasError == 0) {
-        if (isAtMaxTokenCount()) {
-            increaseArrSize();
-        }
         start = current;
         scanCharacter();
     }
     
     /// TODO: Add end of file token
-    if (tokenCount >= maxSize) {
-        increaseArrSize();
-    }
-    tokens[tokenCount] = Token(TokenType::Eof, "EOF", LiteralValue::None, line);
-    tokenCount++;
+    tokens.emplace_back(TokenType::Eof, "EOF", LiteralValue::None, line);
     return tokens;
 }
 
@@ -150,18 +102,13 @@ void Lexer::numberHandler() {
     }
     /// TODO: Return substring
     Token tok(TokenType::Number, source.substr(start,current - start), LiteralValue::Number, line);
-    tokens[tokenCount] = tok;
-    tokenCount++;
+    tokens.push_back(tok);
 }
 
 void Lexer::identifier() {
     while(isAlphaNumeric(peek())) {
         advance();
     }
-    if (isAtMaxTokenCount()) {
-        increaseArrSize();
-    }
-    
     string text =  source.substr(start,current - start);
     bool isKeyword = keywords.contains(text);
     if (isKeyword) {
@@ -215,8 +162,7 @@ void Lexer::addToken(TokenType tt, char c) {
     
     string currentCharAsString(1,c);
     Token tok(tt,currentCharAsString, LiteralValue::None, line);
-    tokens[tokenCount] = tok;
-    tokenCount++;
+    tokens.push_back(tok);
     if (tt == TokenType::NewLine) {
         line++;
     }
@@ -225,27 +171,11 @@ void Lexer::addToken(TokenType tt, char c) {
 
 void Lexer::addToken(TokenType tt, LiteralValue lv) {
     Token tok(tt, source.substr(start, current - start), lv, line);
-    tokens[tokenCount] = tok;
-    tokenCount++;
+    tokens.push_back(tok);
 }
 
-void Lexer::addToken(Token& t) {
-    tokens[tokenCount] = t;
-    tokenCount++;
-}
-
-void Lexer::increaseArrSize() {
-    maxSize = maxSize * 2;
-    Token* tmp = new Token[maxSize];
-    for (int i = 0; i < tokenCount; i++) {
-        tmp[i] = tokens[i];
-    }
-    delete []tokens;
-    tokens = tmp;
-}
-
-bool Lexer::isAtMaxTokenCount() {
-    return tokenCount >= maxSize;
+void Lexer::addToken(const Token& t) {
+    tokens.push_back(t);
 }
 
 void Lexer::trimSpaces() {
@@ -266,10 +196,10 @@ int Lexer::getLine() {
 }
 
 int Lexer::getTokenCount() {
-    return tokenCount;
+    return static_cast<int>(tokens.size());
 }
 
-Token* Lexer::getTokens() {
+const vector<Token>& Lexer::getTokens() const {
     return tokens;
 }
 
@@ -287,9 +217,9 @@ void Lexer::setLine(const int l) {
 
 
 void Lexer::dumpTokens() {
-    for (int i = 0; i < tokenCount; i++) {
-        cout << "Lexeme: " << tokens[i].getLexeme() << endl;
-        cout << "Is literal: " << tokens[i].isLiteral() << endl;
+    for (Token& token : tokens) {
+        cout << "Lexeme: " << token.getLexeme() << endl;
+        cout << "Is literal: " << token.isLiteral() << endl;
     }
     
     

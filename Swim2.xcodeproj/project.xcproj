@@ -40,6 +40,10 @@
         "CODE_SIGN_STYLE": "Automatic",
         "DEVELOPMENT_TEAM": "3YA6N7W42X",
         "ENABLE_HARDENED_RUNTIME": "YES",
+        "EXCLUDED_SOURCE_FILE_NAMES": [
+          "*.o",
+          "*.d",
+        ],
         "PRODUCT_NAME": "$(TARGET_NAME)",
       },
     },

@@ -18,38 +18,32 @@
 #include <string>
 #include <algorithm>
 #include <stdexcept>
+#include <vector>
 
 #include "token.h"
 #include "literalValue.h"
 #include "lexicalAnalysisError.h"
 using namespace std;
 
-inline constexpr int DEFAULT_TOKEN_COUNT = 10;
-
 class Lexer {
 private:
     string source;
-    // Dynamic list of tokens constructed.
-    Token* tokens;
+    vector<Token> tokens;
     int start = 0;
     int current = 0;
     int line = 1;
-    int tokenCount = 0;
-    
-    int maxSize = DEFAULT_TOKEN_COUNT;
-    
-    LexicalAnalysisError* errors[10];
 
     void trimSpaces();
 public:
-    Lexer();
-    Lexer(const string);
-    Lexer(const Lexer&);
-    /// TODO: Implement destrcutor
-    ~Lexer();
-    Lexer& operator=(const Lexer&);
+    Lexer() = default;
+    explicit Lexer(string source);
+    Lexer(const Lexer&) = default;
+    Lexer(Lexer&&) noexcept = default;
+    ~Lexer() = default;
+    Lexer& operator=(const Lexer&) = default;
+    Lexer& operator=(Lexer&&) noexcept = default;
     // Scanning flow
-    Token* scanCharacters();
+    const vector<Token>& scanCharacters();
     void scanCharacter();
     void stringHandler();
     void numberHandler();
@@ -68,16 +62,14 @@ public:
     // Token construction and storage
     void addToken(TokenType, char);
     void addToken(TokenType, LiteralValue);
-    void addToken(Token&);
-    bool isAtMaxTokenCount();
-    void increaseArrSize();
+    void addToken(const Token&);
 
     // Getters
     int getStart();
     int getCurrent();
     int getLine();
     int getTokenCount();
-    Token* getTokens();
+    const vector<Token>& getTokens() const;
 
     // Setters
     void setStart(const int);
@@ -85,7 +77,7 @@ public:
     void setLine(const int);
 
     void dumpTokens();
-    bool hasError;
+    bool hasError = false;
     unordered_map<string, TokenType> keywords = {
         {"and",TokenType::And},
         {"if",TokenType::If},

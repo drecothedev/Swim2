@@ -66,25 +66,23 @@
 #include "expressionStatement.h"
 #include "varDeclaration.h"
 
-const int PARSER_DEFAULT_SIZE = 10;
 using namespace std;
 
 class Parser {
 private:
     // The current index
-    int current;
-    
-    // Describes the total amount of tokens added
-    int currentArrSize;
-    int maxSize;
-    Token* tokens;
+    size_t current = 0;
+    vector<Token> tokens;
 
     void addToken(Token);
 public:
-    Parser();
-    Parser(const Parser&);
-    ~Parser();
-    Parser& operator=(const Parser&);
+    Parser() = default;
+    explicit Parser(vector<Token> tokens);
+    Parser(const Parser&) = default;
+    Parser(Parser&&) noexcept = default;
+    ~Parser() = default;
+    Parser& operator=(const Parser&) = default;
+    Parser& operator=(Parser&&) noexcept = default;
     
     // Entry points
     /// TODO: declare parse with uniquePtr<Expression>
@@ -106,7 +104,8 @@ public:
     
 
     // Initial token adding
-    void addTokens(Token[], int);
+    void addTokens(const vector<Token>& tokens);
+    void addTokens(vector<Token>&& tokens);
     
     // Helpers:
     
@@ -126,10 +125,6 @@ public:
     // (expectedTokenType, message)
     // A stricter version of advance. So only advance if the expected token type is found.
     Token consume(TokenType, string);
-
-    // DMA methods
-    bool isAtMaxTokenCount();
-    void increaseArrSize();
 
     // Getters and setters if needed
     string getLexeme(double);

@@ -62,15 +62,14 @@ int main(int argumentCount, const char *arguments[]) {
         const std::string source = readSource(path);
 
         Lexer lexer(source);
-        Token* tokens = lexer.scanCharacters();
+        const std::vector<Token>& tokens = lexer.scanCharacters();
 
         if (lexer.hasError) {
             std::cerr << "Lexical analysis failed." << std::endl;
             return EXIT_FAILURE;
         }
 
-        Parser parser;
-        parser.addTokens(tokens, lexer.getTokenCount());
+        Parser parser(tokens);
 
         std::vector<std::unique_ptr<Statement>> statements = parser.parse();
         for (const auto& statement : statements) {
