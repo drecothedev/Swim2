@@ -1,0 +1,37 @@
+//
+//  token.hpp
+//  miniLoupe
+//
+//  Created by Andre jones on 11/18/26.
+//
+
+#ifndef token_h
+#define token_h
+
+#include <stdio.h>
+#include <iostream>
+#include "tokenType.h"
+#include "literalValue.h"
+
+using namespace std;
+
+
+class Token {
+private:
+    TokenType type;
+    string lexeme;
+    LiteralValue literalValue;
+    int line;
+public:
+    Token();
+    Token(TokenType, string, LiteralValue, int);
+    Token(const Token&);
+    
+    string getLexeme();
+    TokenType getType();
+    bool isLiteral();
+    
+    
+    friend ostream& operator<<(ostream&, const Token&);
+};
+#endif /* token_hpp */

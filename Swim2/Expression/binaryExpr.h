@@ -1,0 +1,38 @@
+//
+//  binaryExpr.hpp
+//  miniLoupe
+//
+//  Created by Andre jones on 11/24/26.
+//
+
+#ifndef binaryExpr_h
+#define binaryExpr_h
+
+#include <stdio.h>
+#include "expression.h"
+#include "token.h"
+
+class BinaryExpr : public Expression {
+private:
+    unique_ptr<Expression> lhs;
+    unique_ptr<Expression> rhs;
+    Token op;
+public:
+    explicit BinaryExpr(unique_ptr<Expression> lhs, Token op, unique_ptr<Expression> rhs) :  lhs(std::move(lhs)),
+        op(op),
+        rhs(std::move(rhs))
+    {}
+    
+    double evaluate() const override {
+        double left = lhs->evaluate();
+        double right = rhs->evaluate();
+        
+        if (op.getType() == TokenType::Plus) { return left + right; }
+        if (op.getType() == TokenType::Minus) { return left - right; }
+        if (op.getType() == TokenType::Star) { return left * right; }
+        if (op.getType() == TokenType::Slash) { return left / right; }
+        return -10000000000000;
+    }
+    
+};
+#endif /* binaryExpr_hpp */
