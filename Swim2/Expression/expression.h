@@ -1,11 +1,11 @@
 //
 //  Expression.hpp
-//  miniLoupe
+//  Swim
 //
 //  Created by Andre jones on 11/23/26.
 //
 /*
- This objective of this class is properly enforce miniLoupes semantics and evaluate expressions. The parser will use the Recursive Descent method to properly evalute expressions and enforce prescedence. This will act as the abstract base class. Binary expressions, unary expressions, number expressions, and more will ulitmately inherit from this class.
+ This objective of this class is properly enforce Swim's semantics and evaluate expressions. The parser will use the Recursive Descent method to properly evalute expressions and enforce prescedence. This will act as the abstract base class. Binary expressions, unary expressions, number expressions, and more will ulitmately inherit from this class.
  */
 
 #ifndef Expression_h

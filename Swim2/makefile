@@ -1,5 +1,5 @@
-miniLoupe: main.o error.o lexicalAnalysisError.o binaryExpr.o expression.o groupingExpr.o numberExpr.o unaryExpr.o helpers.o lexer.o token.o parser.o printStatement.o varDeclaration.o
-	g++ -std=c++20 -o miniLoupe main.o error.o lexicalAnalysisError.o binaryExpr.o expression.o groupingExpr.o numberExpr.o unaryExpr.o helpers.o lexer.o token.o parser.o printStatement.o varDeclaration.o
+Swim: main.o error.o lexicalAnalysisError.o binaryExpr.o expression.o groupingExpr.o numberExpr.o unaryExpr.o helpers.o lexer.o token.o parser.o printStatement.o varDeclaration.o
+	g++ -std=c++20 -o Swim main.o error.o lexicalAnalysisError.o binaryExpr.o expression.o groupingExpr.o numberExpr.o unaryExpr.o helpers.o lexer.o token.o parser.o printStatement.o varDeclaration.o
 main.o: main.cpp
 	g++ -std=c++20 -IError -IExpression -IHelpers -IHelpers/LexicalAnalysis -IParser -IStatements -c main.cpp
 error.o: Error/error.cpp Error/error.h
@@ -29,4 +29,4 @@ printStatement.o: Statements/printStatement.cpp Statements/printStatement.h
 varDeclaration.o: Statements/varDeclaration.cpp Statements/varDeclaration.h
 	g++ -std=c++20 -IExpression -IHelpers/LexicalAnalysis -IStatements -c Statements/varDeclaration.cpp
 clean:
-	rm -f *.o miniLoupe
+	rm -f *.o Swim

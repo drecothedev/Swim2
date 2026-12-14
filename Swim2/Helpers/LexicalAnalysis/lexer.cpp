@@ -1,6 +1,6 @@
 //
 //  Lexer.cpp
-//  miniLoupe
+//  Swim
 //
 //  Created by Andre jones on 11/18/26.
 //
@@ -117,7 +117,7 @@ void Lexer::scanCharacter() {
                 identifier();
                 break;
             } else {
-                /// TODO: Modify to be a list of errors within the main miniLoupe implementation.
+                /// TODO: Modify to be a list of errors within the main Swim implementation.
                 hasError = 1;
                 throw(runtime_error("unrecognized character: " + string(1,c) + " at line: " + to_string(line)));
                 break;

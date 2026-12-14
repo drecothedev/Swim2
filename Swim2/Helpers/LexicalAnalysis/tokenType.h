@@ -1,6 +1,6 @@
 //
 //  tokenType.hpp
-//  miniLoupe
+//  Swim
 //
 //  Created by Andre jones on 11/18/26.
 //

@@ -8,5 +8,5 @@ build/
 *.dSYM/
 tokenReport.txt
 .env
-Swim2/miniLoupe
+Swim
 Swim2/Swim2
