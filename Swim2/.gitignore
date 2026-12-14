@@ -1,0 +1,12 @@
+.DS_Store
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+*.o
+*.out
+*.dSYM/
+tokenReport.txt
+.env
+Swim2/miniLoupe
+Swim2/Swim2
