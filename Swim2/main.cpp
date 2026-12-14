@@ -1,14 +1,85 @@
 //
 //  main.cpp
-//  Swim2
+//  Swim
 //
-//  Created by Andre jones on 12/13/26.
+//  Created by Andre Jones on 12/13/26.
 //
 
+#include <cstdlib>
+#include <exception>
+#include <filesystem>
+#include <fstream>
 #include <iostream>
+#include <sstream>
+#include <string>
+#include <vector>
 
-int main(int argc, const char * argv[]) {
-    // insert code here...
-    std::cout << "Hello, World!\n";
-    return EXIT_SUCCESS;
+#include "expression.h"
+#include "lexer.h"
+#include "parser.h"
+#include "statement.h"
+
+namespace {
+
+std::filesystem::path sourcePath(int argumentCount, const char *arguments[]) {
+    if (argumentCount > 1) {
+        return arguments[1];
+    }
+
+    const std::filesystem::path workingDirectorySource = "source.txt";
+    if (std::filesystem::exists(workingDirectorySource)) {
+        return workingDirectorySource;
+    }
+
+    return std::filesystem::path(__FILE__).parent_path() / "source.txt";
+}
+
+std::string readSource(const std::filesystem::path& path) {
+    std::ifstream input(path);
+    if (!input) {
+        throw std::runtime_error(
+            "Unable to open source file: " + path.string()
+        );
+    }
+
+    std::ostringstream contents;
+    contents << input.rdbuf();
+
+    if (input.bad()) {
+        throw std::runtime_error(
+            "Unable to read source file: " + path.string()
+        );
+    }
+
+    return contents.str();
+}
+
+} // namespace
+
+int main(int argumentCount, const char *arguments[]) {
+    try {
+        const std::filesystem::path path = sourcePath(argumentCount, arguments);
+        const std::string source = readSource(path);
+
+        Lexer lexer(source);
+        Token* tokens = lexer.scanCharacters();
+
+        if (lexer.hasError) {
+            std::cerr << "Lexical analysis failed." << std::endl;
+            return EXIT_FAILURE;
+        }
+
+        Parser parser;
+        parser.addTokens(tokens, lexer.getTokenCount());
+
+        std::vector<std::unique_ptr<Statement>> statements = parser.parse();
+        for (const auto& statement : statements) {
+            statement->execute();
+        }
+
+        return EXIT_SUCCESS;
+    } catch (const std::exception& error) {
+        std::cerr << "Swim error: " << error.what() << std::endl;
+        return EXIT_FAILURE;
+    }
 }
