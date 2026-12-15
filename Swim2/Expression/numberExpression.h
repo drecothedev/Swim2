@@ -5,8 +5,8 @@
 //  Created by Andre jones on 11/23/26.
 //
 
-#ifndef NUMBEREXPR_H
-#define NUMBEREXPR_H
+#ifndef numberExpression_h
+#define numberExpression_h
 #include "expression.h"
 #include <stdio.h>
 
@@ -27,4 +27,4 @@ public:
     }
 };
 
-#endif /* NumberExpression_h*/
+#endif /* numberExpression_h */

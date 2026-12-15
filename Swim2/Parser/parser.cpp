@@ -129,13 +129,8 @@ unique_ptr<Expression> Parser::binaryExpression() {
     auto lhs = expression();
     Token op = advance();
     auto rhs = expression();
-<<<<<<< Updated upstream
     auto binaryExpression = make_unique<BinaryExpression>(std::move(lhs), op, std::move(rhs));
     return binaryExpression;
-=======
-    auto binaryExpr = make_unique<BinaryExpression>(std::move(lhs), op, std::move(rhs));
-    return binaryExpr;
->>>>>>> Stashed changes
 }
 
 bool Parser::check(TokenType tt) {

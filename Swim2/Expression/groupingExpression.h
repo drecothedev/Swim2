@@ -19,5 +19,9 @@ public:
     double evaluate() const override {
         return expression->evaluate();
     }
+
+    void accept(ExpressionVisitor& visitor) const override {
+        visitor.visitGroupingExpression(*this);
+    }
 };
-#endif /* groupingExpression_hpp */
+#endif /* groupingExpression_h */
