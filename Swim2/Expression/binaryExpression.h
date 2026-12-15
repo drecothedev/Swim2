@@ -34,5 +34,9 @@ public:
         return -10000000000000;
     }
     
+    void accept(ExpressionVisitor& visitor) const override {
+        visitor.visitBinaryExpression(*this);
+    }
+    
 };
 #endif /* binaryExpression_hpp */

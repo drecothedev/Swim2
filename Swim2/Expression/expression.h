@@ -14,11 +14,13 @@
 #include <stdio.h>
 #include <memory>
 #include <utility>
+#include "expressionVisitor.h"
 
 using namespace std;
 class Expression {
 public:
     virtual ~Expression() = default;
     virtual double evaluate() const = 0;
+    virtual void accept(ExpressionVisitor&) const = 0;
 };
 #endif /* Expression_hpp */

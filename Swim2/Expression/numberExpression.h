@@ -17,6 +17,14 @@ public:
     double evaluate() const override {
         return value;
     }
+    
+    void accept(ExpressionVisitor& visitor) const override {
+        visitor.visitNumberExpression(*this);
+    }
+    
+    double getValue() const {
+        return value;
+    }
 };
 
 #endif /* NumberExpression_h*/
