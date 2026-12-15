@@ -27,13 +27,13 @@
 
  To parse this input, expression() calls term(), which first calls
  factor() to obtain its left operand. The calls continue through unary()
- to primary(), which consumes 2 and returns a NumberExpr.
+ to primary(), which consumes 2 and returns a NumberExpression.
 
  As these calls return, factor() sees that the next token is + rather
  than * or /, so it returns the number expression unchanged.
 
  term() then consumes + and calls factor() for the right operand.
- That factor() call constructs a BinaryExpr representing 3 * 5.
+ That factor() call constructs a BinaryExpression representing 3 * 5.
  Finally, term() constructs an addition node whose left child is 2 and
  whose right child is the multiplication subtree.
 
@@ -42,7 +42,7 @@
 
  For parentheses, primary() consumes the opening parenthesis, calls
  expression() to parse the contents, requires a closing parenthesis,
- and returns a GroupingExpr containing the inner tree.
+ and returns a GroupingExpression containing the inner tree.
 
  Parsing constructs the tree. Evaluation later walks the tree to
  calculate its result.
@@ -57,10 +57,10 @@
 #include "token.h"
 #include "error.h"
 #include "expression.h"
-#include "numberExpr.h"
-#include "binaryExpr.h"
-#include "groupingExpr.h"
-#include "unaryExpr.h"
+#include "numberExpression.h"
+#include "binaryExpression.h"
+#include "groupingExpression.h"
+#include "unaryExpression.h"
 #include "statement.h"
 #include "printStatement.h"
 #include "expressionStatement.h"

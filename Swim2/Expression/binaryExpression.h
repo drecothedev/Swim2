@@ -1,24 +1,24 @@
 //
-//  binaryExpr.hpp
+//  binaryExpression.hpp
 //  Swim
 //
 //  Created by Andre jones on 11/24/26.
 //
 
-#ifndef binaryExpr_h
-#define binaryExpr_h
+#ifndef binaryExpression_h
+#define binaryExpression_h
 
 #include <stdio.h>
 #include "expression.h"
 #include "token.h"
 
-class BinaryExpr : public Expression {
+class BinaryExpression : public Expression {
 private:
     unique_ptr<Expression> lhs;
     unique_ptr<Expression> rhs;
     Token op;
 public:
-    explicit BinaryExpr(unique_ptr<Expression> lhs, Token op, unique_ptr<Expression> rhs) :  lhs(std::move(lhs)),
+    explicit BinaryExpression(unique_ptr<Expression> lhs, Token op, unique_ptr<Expression> rhs) :  lhs(std::move(lhs)),
         op(op),
         rhs(std::move(rhs))
     {}
@@ -35,4 +35,4 @@ public:
     }
     
 };
-#endif /* binaryExpr_hpp */
+#endif /* binaryExpression_hpp */
