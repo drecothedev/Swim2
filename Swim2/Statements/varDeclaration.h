@@ -15,11 +15,11 @@
 class VarDeclaration: public Statement {
 private:
     string name;
-    unique_ptr<Expression> e;
+    unique_ptr<Expression> initializer;
 public:
-    explicit VarDeclaration(string name, unique_ptr<Expression> e)
+    explicit VarDeclaration(string name, unique_ptr<Expression> initializer)
         : name(name),
-    e(std::move(e)) {}
+    initializer(std::move(initializer)) {}
     virtual void execute() const override {
         
     }

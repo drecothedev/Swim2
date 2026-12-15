@@ -1,5 +1,5 @@
 //
-//  NumberExpr.hpp
+//  NumberExpression.hpp
 //  Swim
 //
 //  Created by Andre jones on 11/23/26.
@@ -10,13 +10,13 @@
 #include "expression.h"
 #include <stdio.h>
 
-class NumberExpr: public Expression {
+class NumberExpression: public Expression {
     double value;
 public:
-    explicit NumberExpr(double number) : value(number) {}
+    explicit NumberExpression(double number) : value(number) {}
     double evaluate() const override {
         return value;
     }
 };
 
-#endif /* NumberExpr_h*/
+#endif /* NumberExpression_h*/

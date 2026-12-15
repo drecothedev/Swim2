@@ -1,21 +1,21 @@
-Swim: main.o error.o lexicalAnalysisError.o binaryExpr.o expression.o groupingExpr.o numberExpr.o unaryExpr.o helpers.o lexer.o token.o parser.o printStatement.o varDeclaration.o
-	g++ -std=c++20 -o Swim main.o error.o lexicalAnalysisError.o binaryExpr.o expression.o groupingExpr.o numberExpr.o unaryExpr.o helpers.o lexer.o token.o parser.o printStatement.o varDeclaration.o
+Swim: main.o error.o lexicalAnalysisError.o binaryExpression.o expression.o groupingExpression.o numberExpression.o unaryExpression.o helpers.o lexer.o token.o parser.o printStatement.o varDeclaration.o
+	g++ -std=c++20 -o Swim main.o error.o lexicalAnalysisError.o binaryExpression.o expression.o groupingExpression.o numberExpression.o unaryExpression.o helpers.o lexer.o token.o parser.o printStatement.o varDeclaration.o
 main.o: main.cpp
 	g++ -std=c++20 -IError -IExpression -IHelpers -IHelpers/LexicalAnalysis -IParser -IStatements -c main.cpp
 error.o: Error/error.cpp Error/error.h
 	g++ -std=c++20 -IError -c Error/error.cpp
 lexicalAnalysisError.o: Error/lexicalAnalysisError.cpp Error/lexicalAnalysisError.h Error/error.h
 	g++ -std=c++20 -IError -c Error/lexicalAnalysisError.cpp
-binaryExpr.o: Expression/binaryExpr.cpp Expression/binaryExpr.h
-	g++ -std=c++20 -IExpression -IHelpers/LexicalAnalysis -c Expression/binaryExpr.cpp
+binaryExpression.o: Expression/binaryExpression.cpp Expression/binaryExpression.h
+	g++ -std=c++20 -IExpression -IHelpers/LexicalAnalysis -c Expression/binaryExpression.cpp
 expression.o: Expression/expression.cpp Expression/expression.h
 	g++ -std=c++20 -IExpression -c Expression/expression.cpp
-groupingExpr.o: Expression/groupingExpr.cpp Expression/groupingExpr.h
-	g++ -std=c++20 -IExpression -c Expression/groupingExpr.cpp
-numberExpr.o: Expression/numberExpr.cpp Expression/numberExpr.h
-	g++ -std=c++20 -IExpression -c Expression/numberExpr.cpp
-unaryExpr.o: Expression/unaryExpr.cpp Expression/unaryExpr.h
-	g++ -std=c++20 -IExpression -c Expression/unaryExpr.cpp
+groupingExpression.o: Expression/groupingExpression.cpp Expression/groupingExpression.h
+	g++ -std=c++20 -IExpression -c Expression/groupingExpression.cpp
+numberExpression.o: Expression/numberExpression.cpp Expression/numberExpression.h
+	g++ -std=c++20 -IExpression -c Expression/numberExpression.cpp
+unaryExpression.o: Expression/unaryExpression.cpp Expression/unaryExpression.h
+	g++ -std=c++20 -IExpression -c Expression/unaryExpression.cpp
 helpers.o: Helpers/helpers.cpp Helpers/helpers.h
 	g++ -std=c++20 -IHelpers -c Helpers/helpers.cpp
 lexer.o: Helpers/LexicalAnalysis/lexer.cpp Helpers/LexicalAnalysis/lexer.h

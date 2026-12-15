@@ -12,11 +12,12 @@
 #include <stdio.h>
 class PrintStatement: public Statement {
 private:
-    std::unique_ptr<Expression> e;
+    std::unique_ptr<Expression> expression;
 public:
-    explicit PrintStatement(std::unique_ptr<Expression> e) : e(std::move(e)) {}
+    explicit PrintStatement(std::unique_ptr<Expression> expression)
+        : expression(std::move(expression)) {}
     void execute() const override {
-        cout << e->evaluate() << endl;
+        cout << expression->evaluate() << endl;
     }
 };
 #endif /* printStatement_h */

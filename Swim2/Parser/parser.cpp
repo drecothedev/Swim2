@@ -62,17 +62,17 @@ unique_ptr<Statement> Parser::varDeclaration() {
 unique_ptr<Statement> Parser::printStatement() {
     if (peek().getType() == TokenType::LeftParent) {
         consume(TokenType::LeftParent, "Expects a '(' after keyword: print");
-        auto e = expression();
+        auto expression = this->expression();
         consume(TokenType::RightParent, "Expects a ')' to close print statement.");
-        return make_unique<PrintStatement>(std::move(e));
+        return make_unique<PrintStatement>(std::move(expression));
     } else {
         throw runtime_error("Error. Expects a '(' after keyword: print");
     }
 }
 
 unique_ptr<Statement> Parser::expressionStatement() {
-    auto e = expression();
-    return make_unique<ExpressionStatement>(std::move(e));
+    auto expression = this->expression();
+    return make_unique<ExpressionStatement>(std::move(expression));
 }
 
 unique_ptr<Expression> Parser::expression() {
@@ -85,7 +85,7 @@ unique_ptr<Expression> Parser::term() {
     while(check(TokenType::Plus) || check(TokenType::Minus)) {
         Token op = advance();
         auto right = factor();
-        left = make_unique<BinaryExpr>(std::move(left), op, std::move(right));
+        left = make_unique<BinaryExpression>(std::move(left), op, std::move(right));
     }
     return left;
 }
@@ -95,7 +95,7 @@ unique_ptr<Expression> Parser::factor() {
     while (check(TokenType::Star) || check(TokenType::Slash)) {
         Token op = advance();
         auto right = unary();
-        left = make_unique<BinaryExpr>(std::move(left), op, std::move(right));
+        left = make_unique<BinaryExpression>(std::move(left), op, std::move(right));
         
     }
     return left;
@@ -105,7 +105,7 @@ unique_ptr<Expression> Parser::unary() {
     if (check(TokenType::Minus) || check(TokenType::Bang)) {
         Token op = advance();
         auto right = unary();
-        return make_unique<UnaryExpr>(std::move(right));
+        return make_unique<UnaryExpression>(std::move(right));
     }
     return primary();
 }
@@ -117,11 +117,11 @@ unique_ptr<Expression> Parser::primary() {
         
         consume(TokenType::RightParent, "Error. Expected ')'. at line: ");
         
-        return make_unique<GroupingExpr>(std::move(inner)); 
+        return make_unique<GroupingExpression>(std::move(inner)); 
     }
     double value = stod(consume(TokenType::Number, "Error. Expected a number, instead found: " + peek().getLexeme()).getLexeme());
     
-    return make_unique<NumberExpr>(value);
+    return make_unique<NumberExpression>(value);
 }
 
 
@@ -129,8 +129,8 @@ unique_ptr<Expression> Parser::binaryExpression() {
     auto lhs = expression();
     Token op = advance();
     auto rhs = expression();
-    auto binaryExpr = make_unique<BinaryExpr>(std::move(lhs), op, std::move(rhs));
-    return binaryExpr;
+    auto binaryExpression = make_unique<BinaryExpression>(std::move(lhs), op, std::move(rhs));
+    return binaryExpression;
 }
 
 bool Parser::check(TokenType tt) {
