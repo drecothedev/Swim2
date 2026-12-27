@@ -1,5 +1,7 @@
 
-# Swim
+# Swim (historical notes)
+
+> These notes describe an earlier vision and implementation snapshot. See the [project README](../../README.md) for the current status, research goal, and build instructions. Swim is a work in progress; examples below are not a specification of supported features.
 
 ### A language that allows for easy access to CPU and GPU hardware
 
