@@ -1,5 +1,7 @@
 # Swim
 
+[Try Swim in your browser](https://drecothedev.github.io/swim-site/)
+
 **Work in progress — an experimental language and compiler research project.**
 
 Swim explores how far we can push an intermediate representation (IR) to improve program performance for specific hardware architectures. The goal is to understand what information an IR should preserve, which transformations help a particular target, and how those choices affect the code that ultimately runs on the hardware.
