@@ -85,7 +85,7 @@ char Lexer::advance() {
 
 bool Lexer::isDigit(const char c) {
     
-    return std::isdigit(c);
+    return std::isdigit(static_cast<unsigned char>(c));
 }
 
 void Lexer::numberHandler() {

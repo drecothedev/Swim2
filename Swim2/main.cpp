@@ -14,10 +14,7 @@
 #include <string>
 #include <vector>
 
-#include "expression.h"
-#include "lexer.h"
-#include "parser.h"
-#include "statement.h"
+#include "runner.h"
 
 namespace {
 
@@ -61,21 +58,12 @@ int main(int argumentCount, const char *arguments[]) {
         const std::filesystem::path path = sourcePath(argumentCount, arguments);
         const std::string source = readSource(path);
 
-        Lexer lexer(source);
-        const std::vector<Token>& tokens = lexer.scanCharacters();
-
-        if (lexer.hasError) {
-            std::cerr << "Lexical analysis failed." << std::endl;
+        const auto result = run(source);
+        std::cout << result.output;
+        if (result.error) {
+            std::cerr << *result.error << std::endl;
             return EXIT_FAILURE;
         }
-
-        Parser parser(tokens);
-
-        std::vector<std::unique_ptr<Statement>> statements = parser.parse();
-        for (const auto& statement : statements) {
-            statement->execute();
-        }
-
         return EXIT_SUCCESS;
     } catch (const std::exception& error) {
         std::cerr << "Swim error: " << error.what() << std::endl;

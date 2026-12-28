@@ -16,8 +16,8 @@ private:
 public:
     explicit PrintStatement(std::unique_ptr<Expression> expression)
         : expression(std::move(expression)) {}
-    void execute() const override {
-        cout << expression->evaluate() << endl;
+    void execute(std::ostream& output) const override {
+        output << expression->evaluate() << endl;
     }
 };
 #endif /* printStatement_h */

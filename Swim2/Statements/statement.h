@@ -11,10 +11,10 @@
 #ifndef Statement_h
 #define Statement_h
 
-#include <stdio.h>
+#include <ostream>
 class Statement {
 public:
     virtual ~Statement() = default;
-    virtual void execute() const = 0;
+    virtual void execute(std::ostream&) const = 0;
 };
 #endif /* Statement_hpp */

@@ -1,6 +1,8 @@
-Swim: main.o error.o lexicalAnalysisError.o binaryExpression.o expression.o groupingExpression.o numberExpression.o unaryExpression.o helpers.o lexer.o token.o parser.o printStatement.o varDeclaration.o
-	g++ -std=c++20 -o Swim main.o error.o lexicalAnalysisError.o binaryExpression.o expression.o groupingExpression.o numberExpression.o unaryExpression.o helpers.o lexer.o token.o parser.o printStatement.o varDeclaration.o
-main.o: main.cpp
+INCLUDES = -IError -IExpression -IHelpers -IHelpers/LexicalAnalysis -IParser -IStatements
+HEADERS = $(wildcard *.h */*.h Helpers/LexicalAnalysis/*.h)
+Swim: main.o error.o lexicalAnalysisError.o binaryExpression.o runner.o groupingExpression.o numberExpression.o unaryExpression.o helpers.o lexer.o token.o parser.o printStatement.o varDeclaration.o
+	g++ -std=c++20 -o Swim main.o error.o lexicalAnalysisError.o binaryExpression.o runner.o groupingExpression.o numberExpression.o unaryExpression.o helpers.o lexer.o token.o parser.o printStatement.o varDeclaration.o
+main.o: main.cpp runner.h
 	g++ -std=c++20 -IError -IExpression -IHelpers -IHelpers/LexicalAnalysis -IParser -IStatements -c main.cpp
 error.o: Error/error.cpp Error/error.h
 	g++ -std=c++20 -IError -c Error/error.cpp
@@ -8,8 +10,8 @@ lexicalAnalysisError.o: Error/lexicalAnalysisError.cpp Error/lexicalAnalysisErro
 	g++ -std=c++20 -IError -c Error/lexicalAnalysisError.cpp
 binaryExpression.o: Expression/binaryExpression.cpp Expression/binaryExpression.h
 	g++ -std=c++20 -IExpression -IHelpers/LexicalAnalysis -c Expression/binaryExpression.cpp
-expression.o: Expression/expression.cpp Expression/expression.h
-	g++ -std=c++20 -IExpression -c Expression/expression.cpp
+runner.o: runner.cpp runner.h $(HEADERS)
+	g++ -std=c++20 $(INCLUDES) -c runner.cpp
 groupingExpression.o: Expression/groupingExpression.cpp Expression/groupingExpression.h
 	g++ -std=c++20 -IExpression -c Expression/groupingExpression.cpp
 numberExpression.o: Expression/numberExpression.cpp Expression/numberExpression.h
