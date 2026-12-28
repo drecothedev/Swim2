@@ -23,7 +23,7 @@ Install the SDK using [Emscripten's instructions](https://emscripten.org/docs/ge
 if needed. The last target rebuilds the module, checks native exit status,
 stdout and stderr and compares the same expected results with one reusable
 WASM instance. It also checks oversized input, deep expressions and recovery.
-Verified with Emscripten 7.0.5: all 13 native and WASM cases passed,
+Verified with Emscripten 7.0.5: all 17 native and WASM cases passed,
 along with the additional WASM input-limit and recovery checks.
 
 ## Browser API
@@ -59,8 +59,9 @@ before execution, so a later syntax error suppresses earlier prints.
   multiplication/division before addition/subtraction. print((2+3)*5)
   prints 25; print(8/2/2) prints 2. Native print(1/0) printed inf.
 - Newlines or semicolons separate statements. Bare arithmetic produces no output.
-- var x = 5 parses but does nothing. print(x) fails: identifiers cannot
-  be read. Do not present declarations as functioning storage.
+- var x = 5; print(x) prints 5. Numeric declarations and identifier lookup
+  use Testing bb0058a’s environment, shared only within one run. An unknown
+  name returns a runtime error; earlier prints remain in output. No AST is emitted.
 - No // comments or logical !. Missing operands and unknown characters
   are errors. For example, print(5) followed on line two by @ returns
   no output and "Swim error: unrecognized character: @ at line: 2".

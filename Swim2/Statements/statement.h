@@ -12,9 +12,10 @@
 #define Statement_h
 
 #include <ostream>
+class Environment;
 class Statement {
 public:
     virtual ~Statement() = default;
-    virtual void execute(std::ostream&) const = 0;
+    virtual void execute(Environment&, std::ostream&) const = 0;
 };
 #endif /* Statement_hpp */

@@ -20,8 +20,8 @@ public:
     explicit VarDeclaration(string name, unique_ptr<Expression> initializer)
         : name(name),
     initializer(std::move(initializer)) {}
-    virtual void execute(std::ostream&) const override {
-        
+    virtual void execute(Environment& environment, std::ostream&) const override {
+        environment.define(name, initializer->evaluate(environment));
     }
 };
 #endif /* varDeclaration_h */

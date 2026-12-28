@@ -13,14 +13,17 @@ class NumberExpression;
 class BinaryExpression;
 class UnaryExpression;
 class GroupingExpression;
+class IdentifierExpression;
 
+/// Defines a callback for each expression type. Nodes select the callback through accept().
 class ExpressionVisitor {
 public:
     virtual ~ExpressionVisitor() = default;
     
-    virtual void visitNumberExpression(const NumberExpression& expression) const = 0;
-    virtual void visitBinaryExpression(const BinaryExpression& expression) const = 0;
-    virtual void visitUnaryExpression(const UnaryExpression& expression) const = 0;
-    virtual void visitGroupingExpression(const GroupingExpression& expression) const = 0;
+    virtual void visitNumberExpression(const NumberExpression& expression) = 0;
+    virtual void visitBinaryExpression(const BinaryExpression& expression) = 0;
+    virtual void visitUnaryExpression(const UnaryExpression& expression) = 0;
+    virtual void visitGroupingExpression(const GroupingExpression& expression) = 0;
+    virtual void visitIdentifierExpression(const IdentifierExpression& expression) = 0;
 };
 #endif /* expressionVisitor_hpp */

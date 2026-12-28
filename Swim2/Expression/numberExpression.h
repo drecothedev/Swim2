@@ -10,11 +10,12 @@
 #include "expression.h"
 #include <stdio.h>
 
+/// Stores a numeric literal and returns its value when evaluated.
 class NumberExpression: public Expression {
     double value;
 public:
     explicit NumberExpression(double number) : value(number) {}
-    double evaluate() const override {
+    double evaluate(Environment&) const override {
         return value;
     }
     

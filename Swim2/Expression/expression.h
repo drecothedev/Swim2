@@ -4,9 +4,6 @@
 //
 //  Created by Andre jones on 11/23/26.
 //
-/*
- This objective of this class is properly enforce Swim's semantics and evaluate expressions. The parser will use the Recursive Descent method to properly evalute expressions and enforce prescedence. This will act as the abstract base class. Binary expressions, unary expressions, number expressions, and more will ulitmately inherit from this class.
- */
 
 #ifndef Expression_h
 #define Expression_h
@@ -15,12 +12,14 @@
 #include <memory>
 #include <utility>
 #include "expressionVisitor.h"
+#include "environment.h"
 
 using namespace std;
+/// Defines how an expression evaluates to a number and dispatches to a visitor.
 class Expression {
 public:
     virtual ~Expression() = default;
-    virtual double evaluate() const = 0;
+    virtual double evaluate(Environment&) const = 0;
     virtual void accept(ExpressionVisitor&) const = 0;
 };
 #endif /* Expression_hpp */

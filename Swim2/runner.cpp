@@ -24,8 +24,9 @@ RunResult run(const std::string& source) {
         }
 #endif
         Parser parser(tokens);
+        Environment environment;
         for (const auto& statement : parser.parse()) {
-            statement->execute(output);
+            statement->execute(environment, output);
         }
         return {output.str(), std::nullopt};
     } catch (const std::exception& error) {

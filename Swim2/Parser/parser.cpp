@@ -6,6 +6,7 @@
 //
 
 #include "parser.h"
+#include "identifierExpression.h"
 
 Parser::Parser(vector<Token> tokens) : tokens(std::move(tokens)) {}
 
@@ -105,12 +106,15 @@ unique_ptr<Expression> Parser::unary() {
     if (check(TokenType::Minus) || check(TokenType::Bang)) {
         Token op = advance();
         auto right = unary();
-        return make_unique<UnaryExpression>(std::move(right));
+        return make_unique<UnaryExpression>(std::move(right), op.getLexeme());
     }
     return primary();
 }
 
 unique_ptr<Expression> Parser::primary() {
+    if (check(TokenType::Identifier)) {
+        return make_unique<IdentifierExpression>(advance().getLexeme());
+    }
     if (peek().getType() == TokenType::LeftParent) {
         advance();
         auto inner = expression();

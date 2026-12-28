@@ -20,8 +20,8 @@ public:
     explicit ExpressionStatement(unique_ptr<Expression> expression)
         : expression(std::move(expression)) {}
 
-    void execute(std::ostream&) const override {
-        (void)expression->evaluate();
+    void execute(Environment& environment, std::ostream&) const override {
+        (void)expression->evaluate(environment);
     }
 };
 
