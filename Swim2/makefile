@@ -32,3 +32,19 @@ varDeclaration.o: Statements/varDeclaration.cpp Statements/varDeclaration.h
 	g++ -std=c++20 -IExpression -IHelpers/LexicalAnalysis -IStatements -c Statements/varDeclaration.cpp
 clean:
 	rm -f *.o Swim
+
+CORE = runner.cpp $(wildcard Error/*.cpp Expression/*.cpp Helpers/*.cpp Helpers/LexicalAnalysis/*.cpp Parser/*.cpp Statements/*.cpp)
+
+.PHONY: wasm test test-wasm
+wasm: $(CORE) wasm.cpp $(HEADERS)
+	mkdir -p build
+	em++ -std=c++20 -O2 $(INCLUDES) $(CORE) wasm.cpp --bind --no-entry \
+		-fexceptions -sMODULARIZE=1 -sEXPORT_ES6=1 -sSTACK_SIZE=4194304 \
+		-sALLOW_MEMORY_GROWTH=1 -o build/swim.mjs
+
+test: Swim
+	mkdir -p build
+	node test.mjs
+
+test-wasm: Swim wasm
+	node test.mjs --wasm
