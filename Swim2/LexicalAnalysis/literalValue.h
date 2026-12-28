@@ -9,6 +9,7 @@
 #define literalValue_h
 
 #include <stdio.h>
+/// Classifies a token as a number, string, boolean, or nonliteral.
 enum LiteralValue {
     Number,
     String,

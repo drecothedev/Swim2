@@ -12,6 +12,7 @@
 #include "expression.h"
 #include "token.h"
 
+/// Owns two operands and the operator token. Evaluates both operands before applying the arithmetic operator.
 class BinaryExpression : public Expression {
 private:
     unique_ptr<Expression> lhs;
@@ -23,9 +24,9 @@ public:
         rhs(std::move(rhs))
     {}
     
-    double evaluate() const override {
-        double left = lhs->evaluate();
-        double right = rhs->evaluate();
+    double evaluate(Environment& environment) const override {
+        double left = lhs->evaluate(environment);
+        double right = rhs->evaluate(environment);
         
         if (op.getType() == TokenType::Plus) { return left + right; }
         if (op.getType() == TokenType::Minus) { return left - right; }
@@ -38,5 +39,16 @@ public:
         visitor.visitBinaryExpression(*this);
     }
     
+    const Expression& getLhs() const {
+        return *lhs;
+    }
+    
+    const Expression& getRhs() const {
+        return *rhs;
+    }
+    
+    const  Token getOperator() const {
+        return op;
+    }
 };
 #endif /* binaryExpression_hpp */

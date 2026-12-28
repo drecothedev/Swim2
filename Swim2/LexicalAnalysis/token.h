@@ -16,6 +16,7 @@
 using namespace std;
 
 
+/// Records a token’s type, original text, literal category, and source line.
 class Token {
 private:
     TokenType type;

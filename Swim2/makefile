@@ -1,32 +1,19 @@
-Swim: main.o error.o lexicalAnalysisError.o binaryExpression.o expression.o groupingExpression.o numberExpression.o unaryExpression.o helpers.o lexer.o token.o parser.o printStatement.o varDeclaration.o
-	g++ -std=c++20 -o Swim main.o error.o lexicalAnalysisError.o binaryExpression.o expression.o groupingExpression.o numberExpression.o unaryExpression.o helpers.o lexer.o token.o parser.o printStatement.o varDeclaration.o
-main.o: main.cpp
-	g++ -std=c++20 -IError -IExpression -IHelpers -IHelpers/LexicalAnalysis -IParser -IStatements -c main.cpp
-error.o: Error/error.cpp Error/error.h
-	g++ -std=c++20 -IError -c Error/error.cpp
-lexicalAnalysisError.o: Error/lexicalAnalysisError.cpp Error/lexicalAnalysisError.h Error/error.h
-	g++ -std=c++20 -IError -c Error/lexicalAnalysisError.cpp
-binaryExpression.o: Expression/binaryExpression.cpp Expression/binaryExpression.h
-	g++ -std=c++20 -IExpression -IHelpers/LexicalAnalysis -c Expression/binaryExpression.cpp
-expression.o: Expression/expression.cpp Expression/expression.h
-	g++ -std=c++20 -IExpression -c Expression/expression.cpp
-groupingExpression.o: Expression/groupingExpression.cpp Expression/groupingExpression.h
-	g++ -std=c++20 -IExpression -c Expression/groupingExpression.cpp
-numberExpression.o: Expression/numberExpression.cpp Expression/numberExpression.h
-	g++ -std=c++20 -IExpression -c Expression/numberExpression.cpp
-unaryExpression.o: Expression/unaryExpression.cpp Expression/unaryExpression.h
-	g++ -std=c++20 -IExpression -c Expression/unaryExpression.cpp
-helpers.o: Helpers/helpers.cpp Helpers/helpers.h
-	g++ -std=c++20 -IHelpers -c Helpers/helpers.cpp
-lexer.o: Helpers/LexicalAnalysis/lexer.cpp Helpers/LexicalAnalysis/lexer.h
-	g++ -std=c++20 -IError -IHelpers/LexicalAnalysis -c Helpers/LexicalAnalysis/lexer.cpp
-token.o: Helpers/LexicalAnalysis/token.cpp Helpers/LexicalAnalysis/token.h
-	g++ -std=c++20 -IHelpers/LexicalAnalysis -c Helpers/LexicalAnalysis/token.cpp
-parser.o: Parser/parser.cpp Parser/parser.h
-	g++ -std=c++20 -IError -IExpression -IHelpers/LexicalAnalysis -IParser -IStatements -c Parser/parser.cpp
-printStatement.o: Statements/printStatement.cpp Statements/printStatement.h
-	g++ -std=c++20 -IExpression -IStatements -c Statements/printStatement.cpp
-varDeclaration.o: Statements/varDeclaration.cpp Statements/varDeclaration.h
-	g++ -std=c++20 -IExpression -IHelpers/LexicalAnalysis -IStatements -c Statements/varDeclaration.cpp
+directories := Environment Error Expression Helpers LexicalAnalysis Parser Statement Visitor
+sources := main.cpp $(wildcard $(addsuffix /*.cpp,$(directories)))
+objects := $(sources:.cpp=.o)
+
+CPPFLAGS += $(addprefix -I,$(directories))
+CXXFLAGS += -std=c++20 -MMD -MP
+
+Swim: $(objects) | check-identifier
+	$(CXX) $(LDFLAGS) -o $@ $^ $(LDLIBS)
+
+.PHONY: check-identifier
+check-identifier: Expression/identifierExpression.h
+	$(CXX) $(CPPFLAGS) $(filter-out -MMD -MP,$(CXXFLAGS)) -x c++ -fsyntax-only $<
+
+.PHONY: clean
 clean:
-	rm -f *.o Swim
+	rm -f $(objects) $(objects:.o=.d) Swim
+
+-include $(objects:.o=.d)

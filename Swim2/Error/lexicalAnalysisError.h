@@ -9,6 +9,7 @@
 #define lexicalAnalysisError_h
 #include "error.h"
 #include <stdio.h>
+/// Reports an unexpected character with its diagnostic message and source line.
 class LexicalAnalysisError : public Error {
 private:
     string character;

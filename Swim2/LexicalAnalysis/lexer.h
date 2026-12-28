@@ -4,11 +4,6 @@
 //
 //  Created by Andre jones on 11/18/26.
 //
-/*
- The purpose of this class is to perform Lexical Analysis upon source code. This object should produce (contain) tokens created based upon analysis. Syntax errors should be emmited based upon Swim's syntax rules.
- 
- 
- */
 
 #ifndef Lexer_h
 #define Lexer_h
@@ -25,6 +20,7 @@
 #include "lexicalAnalysisError.h"
 using namespace std;
 
+/// Scans source text into tokens, tracking line numbers for diagnostics.
 class Lexer {
 private:
     string source;

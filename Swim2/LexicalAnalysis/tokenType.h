@@ -9,6 +9,7 @@
 #define tokenType_h
 
 #include <stdio.h>
+/// Identifies the kind of token recognized by the lexer and consumed by the parser.
 enum class TokenType {
     And,
     If,

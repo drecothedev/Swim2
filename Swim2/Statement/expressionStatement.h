@@ -12,6 +12,7 @@
 #include "expression.h"
 #include "statement.h"
 
+/// Evaluates a standalone expression and discards the result.
 class ExpressionStatement : public Statement {
 private:
     unique_ptr<Expression> expression;
@@ -20,8 +21,16 @@ public:
     explicit ExpressionStatement(unique_ptr<Expression> expression)
         : expression(std::move(expression)) {}
 
-    void execute() const override {
-        (void)expression->evaluate();
+    void accept(StatementVisitor& visitor) const override {
+        visitor.visitExpressionStatement(*this);
+    }
+
+    const Expression& getExpression() const override {
+        return *expression;
+    }
+
+    void execute(Environment& environment) const override {
+        (void)expression->evaluate(environment);
     }
 };
 

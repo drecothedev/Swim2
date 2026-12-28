@@ -68,6 +68,7 @@
 
 using namespace std;
 
+/// Uses recursive descent to build statements and expression trees from tokens while respecting operator precedence.
 class Parser {
 private:
     // The current index

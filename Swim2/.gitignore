@@ -4,6 +4,7 @@ xcuserdata/
 DerivedData/
 build/
 *.o
+*.d
 *.out
 *.dSYM/
 tokenReport.txt

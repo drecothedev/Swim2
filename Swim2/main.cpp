@@ -14,10 +14,12 @@
 #include <string>
 #include <vector>
 
+#include "environment.h"
 #include "expression.h"
 #include "lexer.h"
 #include "parser.h"
 #include "statement.h"
+#include "ASTPrinter.h"
 
 namespace {
 
@@ -72,13 +74,18 @@ int main(int argumentCount, const char *arguments[]) {
         Parser parser(tokens);
 
         std::vector<std::unique_ptr<Statement>> statements = parser.parse();
+        Environment environment;
         for (const auto& statement : statements) {
-            statement->execute();
+            statement->execute(environment);
         }
-
+        cout << "---AST---" << endl; 
+        AstPrinter printer;
+        for (const auto& statement : statements) {
+            std::cout << printer.print(*statement) << '\n';
+        }
         return EXIT_SUCCESS;
     } catch (const std::exception& error) {
         std::cerr << "Swim error: " << error.what() << std::endl;
         return EXIT_FAILURE;
-    }
+    } 
 }
