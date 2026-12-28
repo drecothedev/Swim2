@@ -23,8 +23,6 @@ Install the SDK using [Emscripten's instructions](https://emscripten.org/docs/ge
 if needed. The last target rebuilds the module, checks native exit status,
 stdout and stderr and compares the same expected results with one reusable
 WASM instance. It also checks oversized input, deep expressions and recovery.
-Native tests passed locally; Emscripten was unavailable, so run this target
-before pinning the branch for the site.
 
 ## Browser API
 
