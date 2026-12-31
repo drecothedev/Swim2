@@ -35,6 +35,7 @@ enum class TokenType {
     Boolean,
     NewLine,
     Semi,
+    Colon,
     Bang,
     // Should only be used when creating a default Token object.
     Start,

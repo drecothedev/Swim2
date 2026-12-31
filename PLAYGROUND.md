@@ -1,6 +1,6 @@
 # Swim playground contract
 
-Based on GitHub Development at 8fe56f1. This is a C++ front-end interpreter,
+Includes optional declaration annotations from Development 07550b1. This is a C++ front-end interpreter,
 not an IR pipeline, backend or GPU runtime.
 
 ## Build and verify
@@ -23,7 +23,7 @@ Install the SDK using [Emscripten's instructions](https://emscripten.org/docs/ge
 if needed. The last target rebuilds the module, checks native exit status,
 stdout and stderr and compares the same expected results with one reusable
 WASM instance. It also checks oversized input, deep expressions and recovery.
-Verified with Emscripten 7.0.5: all 17 native and WASM cases passed,
+Verified with Emscripten 7.0.5: all 25 native and WASM cases passed,
 along with the additional WASM input-limit and recovery checks.
 
 ## Browser API
@@ -62,6 +62,11 @@ before execution, so a later syntax error suppresses earlier prints.
 - var x = 5; print(x) prints 5. Numeric declarations and identifier lookup
   use Testing bb0058a’s environment, shared only within one run. An unknown
   name returns a runtime error; earlier prints remain in output. No AST is emitted.
+- Optional annotations: `var x: Double = 2.5; var y = 4; print(x * y)`
+  prints 10. After a colon the parser requires an identifier, followed by
+  `=` and the initializer. It discards the type name without checking it.
+  Values remain numeric; no type checking or inference is performed.
+  `var x: = 10` reports “Expected a type name after ':'.” on line 1.
 - No // comments or logical !. Missing operands and unknown characters
   are errors. For example, print(5) followed on line two by @ returns
   no output and "Swim error: unrecognized character: @ at line: 2".

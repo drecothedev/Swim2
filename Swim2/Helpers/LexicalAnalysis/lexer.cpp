@@ -44,6 +44,9 @@ void Lexer::scanCharacter() {
             break;
         case ' ':
             break;
+        case ':':
+            addToken(TokenType::Colon, c);
+            break;
         case ';':
             addToken(TokenType::Semi, c);
             break;

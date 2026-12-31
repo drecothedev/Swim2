@@ -54,7 +54,11 @@ unique_ptr<Statement> Parser::statement() {
 
 unique_ptr<Statement> Parser::varDeclaration() {
     Token name = consume(TokenType::Identifier, "Expected a variable name.");
-    consume(TokenType::Equal, "Expects an '=' after var identifier.");
+    if (check(TokenType::Colon)) {
+        advance();
+        consume(TokenType::Identifier, "Expected a type name after ':'.");
+    }
+    consume(TokenType::Equal, "Expected '=' before the variable initializer.");
     auto initializer = expression();
     
     return make_unique<VarDeclaration>(name.getLexeme(), std::move(initializer));
