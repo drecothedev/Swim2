@@ -1,0 +1,4 @@
+{
+  "output": "6\n",
+  "ast": "VAR: x = 6\nPRINT (x)\n"
+}

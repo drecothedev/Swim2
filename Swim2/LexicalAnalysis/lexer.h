@@ -58,7 +58,7 @@ public:
     // Token construction and storage
     void addToken(TokenType, char);
     void addToken(TokenType, LiteralValue);
-    void addToken(const Token&);
+    void addToken(Token);
 
     // Getters
     int getStart();

@@ -1,0 +1,4 @@
+{
+  "exit": 1,
+  "stderr": "Swim error: Undefined variable 'x'.\n"
+}

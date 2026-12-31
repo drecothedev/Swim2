@@ -1,0 +1,6 @@
+{
+  "exit": 1,
+  "stderr": "Swim error: Line 1: syntax error: Expects a '(' after keyword: print\n",
+  "issue": "QA-02",
+  "known_stderr": "Swim error: Error. Expects a '(' after keyword: print\n"
+}

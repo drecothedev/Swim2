@@ -1,0 +1,4 @@
+{
+  "exit": 1,
+  "stderr": "Swim error: Line 1: syntax error: Expected a variable name.\n"
+}

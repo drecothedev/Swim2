@@ -20,7 +20,7 @@ private:
     Token op;
 public:
     explicit BinaryExpression(unique_ptr<Expression> lhs, Token op, unique_ptr<Expression> rhs) :  lhs(std::move(lhs)),
-        op(op),
+        op(std::move(op)),
         rhs(std::move(rhs))
     {}
     

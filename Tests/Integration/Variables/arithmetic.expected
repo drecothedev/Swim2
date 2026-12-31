@@ -1,0 +1,4 @@
+{
+  "output": "24\n",
+  "ast": "VAR: n = 5\nPRINT ((- (* n n) 1))\n"
+}

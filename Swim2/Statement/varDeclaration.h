@@ -19,7 +19,7 @@ private:
     unique_ptr<Expression> initializer;
 public:
     explicit VarDeclaration(string name, unique_ptr<Expression> initializer)
-        : name(name),
+        : name(std::move(name)),
     initializer(std::move(initializer)) {}
     void accept(StatementVisitor& visitor) const override {
         visitor.visitVarDeclaration(*this);

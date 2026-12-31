@@ -1,0 +1,4 @@
+{
+  "output": "20\n",
+  "ast": "PRINT ((* (group (+ 2 3)) 4))\n"
+}

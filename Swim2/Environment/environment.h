@@ -10,7 +10,8 @@
 
 #include <string>
 #include <unordered_map>
-
+#include "swimType.h"
+#include "tableEntry.h"
 using namespace std;
 
 /// Stores numeric variables by name.
@@ -23,5 +24,8 @@ public:
     double get(string);
     // check if name exist
     bool contains(string);
+    
+    
+    
 };
 #endif /* environment_hpp */

@@ -26,7 +26,6 @@ private:
 public:
     Token();
     Token(TokenType, string, LiteralValue, int);
-    Token(const Token&);
     
     string getLexeme() const;
     TokenType getType() const;

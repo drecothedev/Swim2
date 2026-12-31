@@ -1,0 +1,4 @@
+{
+  "output": "7\n",
+  "ast": "VAR: x = 3\nVAR: y = (+ x 4)\nPRINT (y)\n"
+}

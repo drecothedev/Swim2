@@ -6,9 +6,10 @@
 //
 
 #include "environment.h"
+#include <utility>
 
 void Environment::define(string name, double value) {
-    variables[name] = value;
+    variables[std::move(name)] = value;
 }
 
 double Environment::get(string name) {

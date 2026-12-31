@@ -1,4 +1,4 @@
-directories := Environment Error Expression Helpers LexicalAnalysis Parser Statement Visitor
+directories := Environment Error Expression Helpers LexicalAnalysis Parser Statement SymbolTable Visitor
 sources := main.cpp $(wildcard $(addsuffix /*.cpp,$(directories)))
 objects := $(sources:.cpp=.o)
 
@@ -17,3 +17,14 @@ clean:
 	rm -f $(objects) $(objects:.o=.d) Swim
 
 -include $(objects:.o=.d)
+
+PYTHON ?= python3
+.PHONY: test test-integration test-negative test-regression test-clean
+test:
+	$(PYTHON) ../Tests/run_tests.py
+
+test-integration test-negative test-regression:
+	$(PYTHON) ../Tests/run_tests.py $(@:test-%=%)
+
+test-clean:
+	rm -f ../Tests/Results/latest.txt ../Tests/Results/latest.json ../Tests/Results/compatibility.json

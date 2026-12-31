@@ -6,6 +6,7 @@
 //
 
 #include "token.h"
+#include <utility>
 
 /* Shouldn't be called unless absolutely need to. Tokens should be initialized with values using the parameterized constructors.
  */
@@ -16,19 +17,8 @@ Token::Token() {
     line = 0;
 }
 
-Token::Token(TokenType tt, string lex, LiteralValue lv, int lin) {
-    type = tt;
-    lexeme = lex;
-    literalValue = lv;
-    line = lin;
-}
-
-Token::Token(const Token& t) {
-    type = t.type;
-    lexeme = t.lexeme;
-    literalValue = t.literalValue;
-    line = t.line;
-}
+Token::Token(TokenType tt, string lex, LiteralValue lv, int lin)
+    : type(tt), lexeme(std::move(lex)), literalValue(lv), line(lin) {}
 
 string Token::getLexeme() const {
     return lexeme;

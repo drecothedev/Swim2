@@ -54,7 +54,11 @@ unique_ptr<Statement> Parser::statement() {
 
 unique_ptr<Statement> Parser::varDeclaration() {
     Token name = consume(TokenType::Identifier, "Expected a variable name.");
-    consume(TokenType::Equal, "Expects an '=' after var identifier.");
+    if (check(TokenType::Colon)) {
+        advance();
+        consume(TokenType::Identifier, "Expected a type name after ':'.");
+    }
+    consume(TokenType::Equal, "Expected '=' before the variable initializer.");
     auto initializer = expression();
     
     return make_unique<VarDeclaration>(name.getLexeme(), std::move(initializer));
@@ -86,7 +90,7 @@ unique_ptr<Expression> Parser::term() {
     while(check(TokenType::Plus) || check(TokenType::Minus)) {
         Token op = advance();
         auto right = factor();
-        left = make_unique<BinaryExpression>(std::move(left), op, std::move(right));
+        left = make_unique<BinaryExpression>(std::move(left), std::move(op), std::move(right));
     }
     return left;
 }
@@ -96,7 +100,7 @@ unique_ptr<Expression> Parser::factor() {
     while (check(TokenType::Star) || check(TokenType::Slash)) {
         Token op = advance();
         auto right = unary();
-        left = make_unique<BinaryExpression>(std::move(left), op, std::move(right));
+        left = make_unique<BinaryExpression>(std::move(left), std::move(op), std::move(right));
         
     }
     return left;
@@ -133,7 +137,7 @@ unique_ptr<Expression> Parser::binaryExpression() {
     auto lhs = expression();
     Token op = advance();
     auto rhs = expression();
-    auto binaryExpression = make_unique<BinaryExpression>(std::move(lhs), op, std::move(rhs));
+    auto binaryExpression = make_unique<BinaryExpression>(std::move(lhs), std::move(op), std::move(rhs));
     return binaryExpression;
 }
 

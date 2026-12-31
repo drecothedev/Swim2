@@ -1,0 +1,4 @@
+{
+  "output": "3\n-4\n",
+  "ast": "PRINT ((+ 1 2))\nPRINT ((- 4))\n"
+}

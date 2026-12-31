@@ -1,0 +1,6 @@
+{
+  "exit": 1,
+  "stderr": "Swim error: Line 1: syntax error: Error. Expected ')'.\n",
+  "issue": "QA-01",
+  "known_stderr": "Swim error: Line 1: syntax error: Error. Expected ')'. at line: \n"
+}

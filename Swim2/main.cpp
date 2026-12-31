@@ -61,9 +61,8 @@ std::string readSource(const std::filesystem::path& path) {
 int main(int argumentCount, const char *arguments[]) {
     try {
         const std::filesystem::path path = sourcePath(argumentCount, arguments);
-        const std::string source = readSource(path);
 
-        Lexer lexer(source);
+        Lexer lexer(readSource(path));
         const std::vector<Token>& tokens = lexer.scanCharacters();
 
         if (lexer.hasError) {

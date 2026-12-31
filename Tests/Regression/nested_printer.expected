@@ -1,0 +1,4 @@
+{
+  "output": "-14\n",
+  "ast": "VAR: a = 2\nPRINT ((- (group (* a (group (+ 3 4))))))\n"
+}

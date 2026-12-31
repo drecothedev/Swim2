@@ -9,16 +9,16 @@
 #define lexicalAnalysisError_h
 #include "error.h"
 #include <stdio.h>
+#include <utility>
 /// Reports an unexpected character with its diagnostic message and source line.
 class LexicalAnalysisError : public Error {
 private:
     string character;
     
 public:
-    LexicalAnalysisError(int l,string m,string c) : character(c) {
+    LexicalAnalysisError(int l,string m,string c) : character(std::move(c)) {
         line = l;
-        message = m;
-        character = c;
+        message = std::move(m);
     }
     
     void displayError() const override {

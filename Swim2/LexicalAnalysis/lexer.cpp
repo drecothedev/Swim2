@@ -6,6 +6,7 @@
 //
 
 #include "lexer.h"
+#include <utility>
 
 Lexer::Lexer(string source) : source(std::move(source)), hasError(false) {}
 
@@ -43,6 +44,9 @@ void Lexer::scanCharacter() {
             addToken(TokenType::Slash, c);
             break;
         case ' ':
+            break;
+        case ':':
+            addToken(TokenType::Colon, c);
             break;
         case ';':
             addToken(TokenType::Semi, c);
@@ -101,8 +105,7 @@ void Lexer::numberHandler() {
         }
     }
     /// TODO: Return substring
-    Token tok(TokenType::Number, source.substr(start,current - start), LiteralValue::Number, line);
-    tokens.push_back(tok);
+    tokens.emplace_back(TokenType::Number, source.substr(start,current - start), LiteralValue::Number, line);
 }
 
 void Lexer::identifier() {
@@ -160,9 +163,7 @@ bool Lexer::isAlphaNumeric(const char c) {
 
 void Lexer::addToken(TokenType tt, char c) {
     
-    string currentCharAsString(1,c);
-    Token tok(tt,currentCharAsString, LiteralValue::None, line);
-    tokens.push_back(tok);
+    tokens.emplace_back(tt, string(1, c), LiteralValue::None, line);
     if (tt == TokenType::NewLine) {
         line++;
     }
@@ -170,12 +171,11 @@ void Lexer::addToken(TokenType tt, char c) {
 
 
 void Lexer::addToken(TokenType tt, LiteralValue lv) {
-    Token tok(tt, source.substr(start, current - start), lv, line);
-    tokens.push_back(tok);
+    tokens.emplace_back(tt, source.substr(start, current - start), lv, line);
 }
 
-void Lexer::addToken(const Token& t) {
-    tokens.push_back(t);
+void Lexer::addToken(Token t) {
+    tokens.push_back(std::move(t));
 }
 
 void Lexer::trimSpaces() {
